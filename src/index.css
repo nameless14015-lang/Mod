@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle cyber-glass surface & glow utilities */
+.onick-panel {
+  background: linear-gradient(160deg, rgba(14, 18, 44, 0.88) 0%, rgba(8, 10, 26, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.08) inset,
+    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+}
+
+.onick-panel-accent {
+  background: linear-gradient(165deg, rgba(20, 17, 52, 0.9) 0%, rgba(9, 12, 32, 0.95) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow:
+    0 0 28px -8px rgba(56, 189, 248, 0.25),
+    0 0 36px -14px rgba(168, 85, 247, 0.3);
+}
+
+.onick-cta-button {
+  background: linear-gradient(95deg, #7c3aed 0%, #c026d3 52%, #2563eb 100%);
+  box-shadow:
+    0 0 22px -4px rgba(192, 38, 211, 0.55),
+    0 0 1px 1px rgba(255, 255, 255, 0.18) inset;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.onick-cta-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 30px -2px rgba(34, 211, 238, 0.55),
+    0 0 24px -2px rgba(192, 38, 211, 0.65),
+    0 0 1px 1px rgba(255, 255, 255, 0.28) inset;
+}
+
+.onick-cta-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.onick-grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes riseFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: riseFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: riseFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: riseFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .onick-cta-button {
+    transition: none;
+  }
+}
